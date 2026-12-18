@@ -31,19 +31,31 @@ elif ! echo "$arch" | grep -E -q "$archs"; then
 fi
 echo "target architecture is $arch"
 
+case "$arch" in
+    amd64) platform=linux/amd64 ;;
+    arm32v6) platform=linux/arm/v6 ;;
+    arm64v8) platform=linux/arm64 ;;
+    i386) platform=linux/386 ;;
+    ppc64le) platform=linux/ppc64le ;;
+    s390x) platform=linux/s390x ;;
+esac
+
 tag=jimsh-static:$revision-$arch
 echo "building $tag"
 
 mkdir -p inbox/
 
-docker build \
+docker buildx build \
+    --platform "$platform" \
     --build-arg arch="$arch" \
     --build-arg revision="$revision" \
+    --load \
     --tag "$tag" \
     . \
 
 docker run \
     --rm \
+    --platform "$platform" \
     --tty \
     --volume "$(pwd)/inbox:/inbox" \
     "$tag" \
