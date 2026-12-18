@@ -1,6 +1,7 @@
 ARG arch
 ARG revision
 FROM ${arch}/alpine:3.25
+ARG revision
 
 RUN apk update
 RUN apk add gcc \
