@@ -1,6 +1,6 @@
 ARG arch
 ARG revision
-FROM ${arch}/alpine:3.20
+FROM ${arch}/alpine:3.25
 
 RUN apk update
 RUN apk add gcc \
@@ -16,10 +16,10 @@ RUN apk add gcc \
             zlib-static \
             ;
 
-RUN wget https://sqlite.org/2024/sqlite-autoconf-3460100.tar.gz
-RUN tar xvf sqlite-autoconf-3460100.tar.gz
+RUN wget https://sqlite.org/2026/sqlite-autoconf-3550000.tar.gz
+RUN tar xvf sqlite-autoconf-3550000.tar.gz
 
-RUN cd sqlite-autoconf-3460100/ \
+RUN cd sqlite-autoconf-3550000/ \
     && env CFLAGS="-DSQLITE_ENABLE_COLUMN_METADATA \
                    -DSQLITE_ENABLE_DBSTAT_VTAB \
                    -DSQLITE_ENABLE_EXPLAIN_COMMENTS \
